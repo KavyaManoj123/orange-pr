@@ -1,0 +1,75 @@
+/* Components / Forms */
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.form__field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.form__input {
+  width: 100%;
+  padding: 0.85em 1em;
+  font-size: var(--fs-small);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.form__input::placeholder {
+  color: var(--color-muted);
+}
+
+.form__input:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgb(244 121 91 / 20%);
+}
+
+.form__input--area {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form__input.has-error {
+  border-color: var(--color-error);
+}
+
+.form__error {
+  font-size: var(--fs-tiny);
+  color: var(--color-error);
+}
+
+.form__submit {
+  justify-self: start;
+  margin-top: var(--space-2);
+}
+
+.form__status {
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.form__status.is-success {
+  color: var(--color-success);
+}
+
+.form__status.is-error {
+  color: var(--color-error);
+}
+
+@media (max-width: 575px) {
+  .form__row {
+    grid-template-columns: 1fr;
+  }
+}

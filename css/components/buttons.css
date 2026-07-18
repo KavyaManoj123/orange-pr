@@ -1,0 +1,58 @@
+/* Components / Buttons */
+.btn {
+  position: relative;
+  display: inline-block;
+  padding: 0.8em 2.4em;
+  font-size: var(--fs-tiny);
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--light {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.btn--dark {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.btn--dark:hover {
+  background: var(--color-primary);
+}
+
+/* Ripple effect (span injected by JS) */
+.btn__ripple {
+  position: absolute;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 45%);
+  transform: scale(0);
+  animation: btn-ripple var(--dur-slow) var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+@keyframes btn-ripple {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}

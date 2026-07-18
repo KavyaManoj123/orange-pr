@@ -1,0 +1,90 @@
+/* Layout / Header */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  padding-block: var(--space-5);
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    padding var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.header__logo {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--color-surface);
+}
+
+.header__widget {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: var(--radius-sm);
+  color: var(--color-surface);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.header__widget:hover {
+  background-color: rgb(255 255 255 / 15%);
+}
+
+/* Scrolled state — solid bar */
+.header.is-scrolled {
+  background-color: rgb(11 11 11 / 92%);
+  padding-block: var(--space-3);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(8px);
+}
+
+/* Burger (mobile only) */
+.header__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: var(--radius-sm);
+  padding-inline: 10px;
+}
+
+.header__burger-line {
+  height: 2px;
+  width: 100%;
+  background: var(--color-surface);
+  border-radius: 1px;
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+}
+
+.header__burger[aria-expanded="true"] .header__burger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.header__burger[aria-expanded="true"] .header__burger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.header__burger[aria-expanded="true"] .header__burger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 991px) {
+  .header__burger {
+    display: flex;
+  }
+
+  .header__widget {
+    display: none;
+  }
+}

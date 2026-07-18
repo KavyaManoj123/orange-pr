@@ -1,0 +1,64 @@
+/* Components / Modal (video lightbox) */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-header) + 10);
+  display: grid;
+  place-items: center;
+  padding: var(--container-pad);
+  background: rgb(0 0 0 / 75%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-out), visibility 0s var(--dur-base);
+}
+
+.modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.modal__dialog {
+  position: relative;
+  width: min(100%, 860px);
+  aspect-ratio: 16 / 9;
+  background: var(--color-surface-dark);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal__dialog video,
+.modal__dialog iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.modal__close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 15%);
+  color: var(--color-surface);
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.modal__close:hover {
+  background: var(--color-primary);
+}
+
+.modal__placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: rgb(255 255 255 / 70%);
+  font-size: var(--fs-small);
+}

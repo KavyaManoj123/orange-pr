@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="380" viewBox="0 0 300 380" role="img" aria-label="Portrait 8 placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a6a6a"/>
+      <stop offset="1" stop-color="#c79797"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="380" fill="url(#g)"/>
+  <circle cx="234" cy="91" r="54" fill="#ffffff" opacity="0.10"/>
+  <circle cx="54" cy="312" r="78" fill="#ffffff" opacity="0.08"/>
+  <text x="150" y="190" font-family="Arial, sans-serif" font-size="15" fill="#ffffff" opacity="0.55" text-anchor="middle" dominant-baseline="middle">Portrait 8</text>
+</svg>
