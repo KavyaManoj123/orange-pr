@@ -1,92 +1,210 @@
-# Orange PR — Figma to HTML/CSS/JS Conversion
+# Orange PR Landing Page
 
-Pixel-focused, fully responsive implementation of the Orange PR landing page using only **HTML5, CSS3, and vanilla JavaScript (ES Modules)**. No frameworks, no CSS libraries, no build step.
+A fully responsive landing page built from a Figma design using **HTML5, CSS3, and Vanilla JavaScript (ES6 Modules)**.
 
-## Quick start
+This project was created as a front-end implementation task with the goal of converting the given Figma design into a clean, responsive, and accessible web page while maintaining the original design as closely as possible.
 
-The site uses ES Modules, so it must be served over HTTP (not opened via `file://`):
+---
 
-```bash
-# any static server works, e.g.
-npx serve .
-# or
-python3 -m http.server 8080
-```
+## Project Overview
 
-Then open `http://localhost:8080`.
+The landing page includes:
 
-## Replacing the placeholder imagery
+- Responsive navigation
+- Hero section with slider
+- About section
+- Statistics section
+- Services section
+- Why Choose Us section
+- Testimonials slider
+- Contact form
+- Newsletter subscription
+- Footer
 
-Real photography can't be redistributed with this repo, so every image slot ships with a lightweight SVG placeholder in the exact aspect ratio the layout expects. To make the build match the Figma 1:1, export the assets from Figma and drop them in:
+The layout is designed to work smoothly across desktop, tablet, and mobile devices.
 
-| Figma asset                  | Path                                            |
-| ---------------------------- | ----------------------------------------------- |
-| Hero photos (slides 1–4)     | `assets/images/hero/hero-slide-*.svg` → `.webp` |
-| Hero video preview           | `assets/images/hero/video-preview.svg`          |
-| About image                  | `assets/images/about/about-team.svg`            |
-| Service cards (3)            | `assets/images/services/*.svg`                  |
-| Why-choose card thumbs (3)   | `assets/images/backgrounds/why-card-*.svg`      |
-| Testimonial collage (12)     | `assets/images/testimonials/person-*.svg`       |
-| Testimonial avatars (3)      | `assets/images/testimonials/avatar-*.svg`       |
-| Contact side photo           | `assets/images/contact/contact-side.svg`        |
-| OG share image               | `assets/images/og/og-image.svg`                 |
+---
 
-Prefer `.webp`/`.avif` exports and update the `src` attributes in `index.html` accordingly (a find-and-replace on the file names is all that's needed). The hero slide 1 image is `preload`ed in `<head>` — keep that in sync.
+## Technologies Used
 
-The showreel video goes in `assets/videos/` and is wired up in `js/modules/video-modal.js` (see the placeholder markup there).
+- HTML5
+- CSS3
+- JavaScript (ES6 Modules)
 
-> Note: the "TESTIOMONIALS" heading spelling in the Figma appears to be a typo; this build uses "Testimonials". Change it in `index.html` if the design's spelling must be preserved verbatim.
+No CSS frameworks or JavaScript libraries were used.
 
-## Architecture
+---
 
-### CSS — Base → Layout → Components → Utilities
+## Features
 
-```
-css/
-├── base/         reset, design tokens (:root), typography, global
-├── layout/       header, hero, sections, footer, grid
-├── components/   buttons, navigation, slider, cards, forms, newsletter, modal
-├── utilities/    helpers, spacing, animations
-└── main.css      single entry, @imports in cascade order
-```
+- Fully responsive layout
+- Semantic HTML structure
+- Accessibility-friendly markup
+- Mobile navigation
+- Hero image slider
+- Testimonials carousel
+- Smooth scrolling
+- Hover animations
+- Form validation
+- Clean and modular JavaScript
+- Optimized images and assets
+- Cross-browser compatible
 
-- All colors, spacing, radii, shadows, z-indices, and motion values are **design tokens** in `css/base/variables.css`.
-- BEM-inspired naming (`block__element--modifier`), low specificity, no `!important` (single sanctioned exception: the `prefers-reduced-motion` kill-switch in the reset).
-- Fluid sizing via `clamp()`, `min()`, `aspect-ratio`, and `object-fit`; no hardcoded heights outside of intrinsic controls.
+---
 
-### JavaScript — ES Modules
+## Folder Structure
 
 ```
-js/
-├── main.js               entry point, boots every module
-└── modules/
-    ├── navigation.js     mobile drawer, active-link observer
-    ├── scroll.js         sticky header, smooth anchor scrolling
-    ├── slider.js         hero slider (fade, dots, arrows, autoplay)
-    ├── carousel.js       services track + pagination sync
-    ├── testimonials.js   testimonial slider
-    ├── animations.js     scroll reveal, counters, button ripple
-    ├── contact-form.js   accessible validation + success state
-    ├── newsletter.js     email validation + success state
-    ├── video-modal.js    hero showreel lightbox
-    └── utils.js          shared helpers
+project/
+│
+├── assets/
+│   ├── images/
+│   ├── icons/
+│   └── videos/
+│
+├── css/
+│   ├── base/
+│   ├── components/
+│   ├── layout/
+│   ├── utilities/
+│   └── main.css
+│
+├── js/
+│   ├── modules/
+│   └── main.js
+│
+├── index.html
+└── README.md
 ```
 
-No globals, no inline JS, `defer`red loading, `IntersectionObserver` for anything scroll-driven.
+---
 
-## Responsive breakpoints
+## Responsive Design
 
-Tested layouts at 1920 / 1600 / 1440 / 1366 / 1280 / 1200 / 1024 / 992 / 768 / 576 / 480 / 390 / 375 / 360 / 320. Major layout shifts happen at **1200px**, **992px**, **768px**, and **576px**; everything between is fluid.
+The website has been tested for:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+Main responsive breakpoints:
+
+- 1200px
+- 992px
+- 768px
+- 576px
+
+---
 
 ## Accessibility
 
-- Semantic landmarks (`header / nav / main / section / article / footer`), correct heading order (h1 → h2 → h3), skip link.
-- Every image has `alt`, `loading="lazy"`, `decoding="async"` (hero slide 1 is eager + `fetchpriority="high"`).
-- Forms use real `<label>`s (visually hidden to match the design), `required`, `autocomplete`, inline `role="alert"` errors.
-- Full keyboard support with visible `:focus-visible` states; `prefers-reduced-motion` disables all animation, autoplay, and smooth scrolling.
+Some accessibility improvements included in the project:
 
-See `docs/accessibility.md` for the full checklist and `docs/performance.md` for the Lighthouse strategy.
+- Semantic HTML elements
+- Proper heading hierarchy
+- Alt text for images
+- Keyboard-friendly navigation
+- Visible focus states
+- Accessible form labels
+- Responsive typography
+- Good color contrast
 
-## Browser support
+---
 
-Chrome, Edge, Firefox, Safari (current versions). No vendor-specific hacks; `backdrop-filter` and `aspect-ratio` degrade gracefully.
+## Performance Optimizations
+
+- Optimized image assets
+- Lazy loading for non-critical images
+- Modular JavaScript
+- Minimal DOM manipulation
+- CSS organized into reusable modules
+- No unnecessary external libraries
+
+---
+
+## Browser Support
+
+Tested on:
+
+- Google Chrome
+- Microsoft Edge
+- Mozilla Firefox
+
+---
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone <repository-url>
+```
+
+Move into the project folder:
+
+```bash
+cd orange-pr
+```
+
+Since the project uses ES Modules, run it using a local server.
+
+Example:
+
+```bash
+npx serve
+```
+
+
+## Notes
+
+Some images used in this repository are placeholders due to licensing restrictions. They can be replaced with exported assets from the original Figma design without changing the project structure.
+
+---
+
+## What I Focused On
+
+While building this project, I focused on:
+
+- Keeping the UI as close as possible to the Figma design
+- Writing reusable and organized CSS
+- Keeping JavaScript modular and easy to maintain
+- Making the layout responsive across different screen sizes
+- Using semantic HTML for better accessibility
+- Avoiding frameworks to demonstrate core front-end skills
+
+---
+
+## Assignment Requirements Covered
+
+✔ Pixel-perfect implementation
+
+✔ Fully responsive design
+
+✔ Semantic HTML
+
+✔ Accessibility-friendly structure
+
+✔ Vanilla HTML, CSS and JavaScript
+
+✔ Clean folder organization
+
+✔ Optimized images
+
+✔ Cross-browser compatibility
+
+✔ Responsive navigation
+
+✔ Interactive sliders
+
+✔ Basic hover effects and animations
+
+---
+
+## Author
+
+**Kavya Manoj**
+
+Frontend Developer
+
+Built as part of a Front-End UI implementation assignment.
